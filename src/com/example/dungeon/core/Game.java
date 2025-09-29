@@ -22,7 +22,9 @@ public class Game {
     }
 
     private void registerCommands() {
-        commands.put("help", (ctx, a) -> System.out.println("Команды: " + String.join(", ", commands.keySet())));
+        commands.put("help", (ctx, a) -> System.out.println(
+                "Команды: " + String.join(", ", commands.keySet()
+                )));
 
         commands.put("about", (ctx, a) -> {
             System.out.println("DungeonMini v1.0 — консольная RPG");
@@ -147,7 +149,8 @@ public class Game {
             int monsterDmg = monster.getLevel() * 2;
 
             monster.setHp(monster.getHp() - playerDmg);
-            System.out.println("Вы бьёте " + monster.getName() + " на " + playerDmg + ". HP монстра: " + Math.max(0, monster.getHp()));
+            System.out.println("Вы бьёте " + monster.getName() + " на " + playerDmg + ". уровень жизни  монстра: "
+                    + Math.max(0, monster.getHp()));
 
             if (monster.getHp() <= 0) {
                 System.out.println("Монстр повержен!");
@@ -165,7 +168,7 @@ public class Game {
             }
 
             player.setHp(player.getHp() - monsterDmg);
-            System.out.println("Монстр отвечает на " + monsterDmg + ". Ваше HP: " + Math.max(0, player.getHp()));
+            System.out.println("Монстр отвечает на " + monsterDmg + ". Ваше уровень жизни: " + Math.max(0, player.getHp()));
 
             if (player.getHp() <= 0) {
                 System.out.println("Вы погибли... Игра окончена.");
